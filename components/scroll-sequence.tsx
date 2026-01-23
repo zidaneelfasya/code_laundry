@@ -86,7 +86,7 @@ export function ScrollSequence() {
   const scale3 = useTransform(scrollYProgress, [0.55, 0.95], [0.95, 2]);
 
   // Blur transition at the end (starts at 85% to 100%)
-  const canvasBlur = useTransform(scrollYProgress, [0.30, 0.85, 1], ["blur(0px)", "blur(8px)", "blur(20px)"]);
+  const canvasBlur = useTransform(scrollYProgress, [0.25, 0.85, 1], ["blur(0px)", "blur(8px)", "blur(20px)"]);
 
   return (
     <div ref={containerRef} className="relative h-[500vh] bg-black font-[var(--font-outfit)]">
