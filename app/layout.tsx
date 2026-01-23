@@ -10,8 +10,8 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Code Laundry - Transforming Ideas",
-  description: "Transforming raw, messy ideas into clean, structured digital products.",
+  title: "Cosmic Code Studio - Beyond the Known, Build the Impossible",
+  description: "Cosmic Code Studio is a digital agency that transforms visionary ideas into groundbreaking digital solutions. We specialize in custom software development, web applications, and innovative tech solutions that defy conventional limits.",
 };
 
 const outfit = Outfit({
