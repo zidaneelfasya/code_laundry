@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navbar } from "@/components/navbar";
 import { Preloader } from "@/components/preloader";
 import { StarfieldHero } from "@/components/hero/starfield-hero";
@@ -16,9 +16,26 @@ import { SequenceProvider } from "@/components/sequence-context";
 export default function Home() {
   const [isPreloaded, setIsPreloaded] = useState(false);
 
+  useEffect(() => {
+    if (!isPreloaded) {
+      // Lock scroll
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      // Unlock scroll
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    }
+  }, [isPreloaded]);
+
   return (
     <SequenceProvider>
       <Preloader onComplete={() => setIsPreloaded(true)} />
+      
+      {/* Interaction barrier during preload */}
+      {!isPreloaded && (
+        <div className="fixed inset-0 z-[9999] touch-none select-none bg-transparent" />
+      )}
       
       <main className="bg-black min-h-screen w-full">
         <Navbar />

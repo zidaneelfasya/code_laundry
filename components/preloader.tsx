@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSequence } from "./sequence-context";
 
@@ -9,6 +9,14 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
 	const [phase, setPhase] = useState<
 		"loading" | "welcome" | "transition" | "complete"
 	>("loading");
+
+	const loadingText = useMemo(() => {
+		if (progress < 25) return "Initializing System...";
+		if (progress < 50) return "Allocating Resources...";
+		if (progress < 75) return "Downloading Sequence...";
+		if (progress < 90) return "Processing Visuals...";
+		return "Finalizing Setup...";
+	}, [progress]);
 
 	// Phase Control
 	useEffect(() => {
@@ -106,6 +114,23 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
 						/>
 					</motion.div>
 
+					{/* Loading Status Text */}
+					<motion.div
+						initial={{ opacity: 0, x: -20 }}
+						animate={{
+							opacity: phase === "loading" ? 1 : 0,
+							x: phase === "loading" ? 0 : -20,
+						}}
+						className="absolute bottom-10 right-20 md:bottom-14 md:right-24 z-[25] flex items-end justify-end h-[20vh]"
+					>
+						<p className="text-right text-xs md:text-sm font-mono tracking-widest text-neutral-400 uppercase w-64">
+							<span className="block mb-2 text-[10px] text-neutral-600">
+								Status
+							</span>
+							{loadingText}
+						</p>
+					</motion.div>
+
 					{/* UI Layer (Counter & Text) - Fades out for Welcome */}
 					<motion.div
 						initial={{ opacity: 1 }}
@@ -114,7 +139,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
 						className="absolute inset-0 z-[30] p-10 md:p-14 flex flex-col justify-between"
 					>
 						<div className="text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
-							System Boot
+							System Boot please wait...
 						</div>
 
 						<div className="overflow-hidden">
