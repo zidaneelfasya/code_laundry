@@ -44,7 +44,7 @@ const CATEGORIES = [
     id: "ai",
     title: "AI Engineering",
     icon: Sparkles,
-    price: "Start from Rp 2.500.000",
+    price: "Start from Rp 150.000",
     description: "Intelligent systems and models to automate and enhance your workflow.",
     features: [
       "Model Selection & Fine-Tuning",
@@ -60,7 +60,7 @@ const CATEGORIES = [
     id: "iot",
     title: "IoT Solutions",
     icon: Cpu,
-    price: "Start from Rp 3.000.000",
+    price: "Start from Rp 150.000",
     description: "Connected hardware ecosystems for real-time monitoring and control.",
     features: [
       "Hardware Component Selection",
